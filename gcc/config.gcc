@@ -1024,6 +1024,16 @@ case ${target} in
       ;;
   esac
   ;;
+*-*-oxidebsd*)
+  extra_options="$extra_options gnu-user.opt"
+  gas=yes
+  gnu_ld=yes
+  default_use_cxa_atexit=yes
+  case ${enable_threads} in
+    "" | yes | posix) thread_file='posix' ;;
+  esac
+  tmake_file="t-slibgcc"
+  ;;
 *-*-netbsd*)
   tm_p_file="${tm_p_file} netbsd-protos.h"
   tmake_file="t-netbsd t-slibgcc"
@@ -2372,6 +2382,10 @@ i[34567]86-*-mingw* | x86_64-*-mingw*)
 		*mingw32msv* | *mingw*)
 			;;
 	esac
+	;;
+x86_64-*-oxidebsd*)
+	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h gnu-user.h oxidebsd-stdint.h \
+		 glibc-stdint.h i386/x86-64.h i386/gnu-user-common.h i386/gnu-user64.h oxidebsd.h"
 	;;
 x86_64-*-fuchsia*)
 	tmake_file="${tmake_file} i386/t-x86_64-elf"
